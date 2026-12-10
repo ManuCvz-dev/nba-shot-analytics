@@ -8,6 +8,20 @@ from dashboard import hexmap, scatter
 from database import DB, seasons, season_data, history, teams, players_for_season, seasons_for_player
 from historical import player_seasons, compare_player_seasons
 st.set_page_config(page_title='NBA Shot Analytics',layout='wide')
+# Cloud deployments do not include the large SQLite release assets.
+if not DB.exists() or not DB.with_name('history_summary_v6184.sqlite').exists():
+    from cloud_data import ensure_assets
+    bar = st.progress(0, text='Preparing production databases…')
+    def download_progress(name, count, total):
+        bar.progress(min(count / total, 1.0) if total else 0.0,
+                     text=f'Downloading {name}: {count / 1024**2:.0f} MB')
+    try:
+        ensure_assets(DB.parent, download_progress)
+    except Exception as exc:
+        st.error(f'Database initialization failed: {exc}')
+        st.stop()
+    bar.empty()
+
 @st.cache_data
 def data(season, revision): return season_data(season)
 available=seasons()
