@@ -1,0 +1,4 @@
+# NBA Shot Analytics — V6.23
+Install the patch into the existing project directory, preserving shots.sqlite, model files and historical summaries. Run `python3 test_release_prediction.py`, then `python3 -m streamlit run app.py`.
+
+2PT: existing historical candidate with fingerprint-checked Platt calibration before context averaging. 3PT: V6.22 fixed hierarchical smoothing, fitted to the preceding season only (2023–24 for 2024–25). Grid uses nearest observed zone and existing local support rules. No new model training or changes to frozen model files. Older season views are retrospective, not leakage-free backtests. Missing preceding-season data raises an explicit error rather than silently substituting a model. The 3PT candidate evaluation used observed zones, not the deployed grid; final QA remains required.

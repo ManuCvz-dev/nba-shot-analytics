@@ -1,0 +1,11 @@
+*.sqlite*
+*.db*
+*.csv*
+*.zip
+__pycache__/
+*.pyc
+.nba_history_cache*/
+.venv/
+.env*
+.streamlit/secrets.toml
+.DS_Store

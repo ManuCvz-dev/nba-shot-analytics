@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root { --display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif; --body: Inter, Arial, sans-serif; }
+.stApp {background: radial-gradient(ellipse at 80% 0%,#233750 0%,#0F1B2D 45%);font-family:var(--body);}
+[data-testid="stSidebar"] {background:#101e30;border-right:1px solid #30435b;}
+h1,h2,h3 {font-family:var(--display)!important;font-weight:700!important;letter-spacing:.035em;}
+[data-testid="stMetric"] {background:#17283e;border:1px solid #31445d;border-top:3px solid #F28C28;border-radius:10px;padding:15px;}
+[data-testid="stMetricValue"] {font-family:var(--display);font-weight:700;color:#fff;font-size:2.5rem;}
+[data-testid="stMetricLabel"] {color:#aabbd0;text-transform:uppercase;letter-spacing:.08em;}
+[data-testid="stPlotlyChart"] {border:1px solid #30435b;border-radius:12px;overflow:hidden;background:#0F1B2D;}
+.hero {padding:24px 28px;border:1px solid #354b65;border-left:5px solid #F28C28;border-radius:12px;background:linear-gradient(110deg,#1b2d44,#101d30);margin-bottom:20px;}
+.hero .eyebrow {font:600 12px var(--body);letter-spacing:.19em;color:#F28C28;}
+.hero h1 {font-size:clamp(2.4rem,5vw,4rem);line-height:1;margin:8px 0;color:#f5f7fa;}
+.hero p {color:#aabbd0;margin:8px 0 0;font-size:14px;}
+
+.zoom-hint{font-size:11px;color:#9FB0C5;padding:3px 10px;text-align:right;user-select:none}
+.zoom-hint.active{color:#F28C28;font-weight:700}
